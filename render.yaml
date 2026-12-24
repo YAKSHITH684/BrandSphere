@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: brandsphere
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        value: sqlite:///./brandsphere.db
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: EMBEDDING_PROVIDER
+        value: local-hash
+      - key: SEED_DEMO_ON_STARTUP
+        value: "true"
+      - key: CORS_ORIGINS
+        value: "*"
