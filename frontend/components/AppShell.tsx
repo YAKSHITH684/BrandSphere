@@ -74,7 +74,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const isAuthPage = pathname === "/login" || pathname === "/register";
+  const normalizedPath =
+    pathname && pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname || "/";
+  const isAuthPage = normalizedPath === "/login" || normalizedPath === "/register";
 
   useEffect(() => {
     if (!isAuthPage && !loading && !user) {
@@ -153,7 +155,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="space-y-0.5">
               {group.items.map((item) => {
                 const Icon = item.icon;
-                const active = pathname === item.href;
+                const active = normalizedPath === item.href;
                 return (
                   <Link
                     key={item.href}
